@@ -40,7 +40,8 @@ Contained in docker image:
 - Type 'conan build .'
 
 # VI. Tips:
-- When making new changes to the package, delete the copy of the local repository (in .conan/download) and replace it with a new one
+- When making new changes to the package, delete the copy of the local repository (in .conan/download) and download new one
 - When using with VCode:
   - Complete all steps form point V,
-  - Open VCode and when he ask select the conan-debug configuration.
+  - Open VCode and when he ask select the conan-debug configuration,
+  - If VCode does not ask you about conan configuration after running "conan install ." go to View->Command Palette...->Developer:Reload Window.

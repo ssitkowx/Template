@@ -1,5 +1,5 @@
 CMAKE_MINIMUM_REQUIRED (VERSION 3.16)
-PROJECT                (utils)
+PROJECT                (template)
 
 SET (ProjectName Project)
 SET (TestsName   Tests)
@@ -27,6 +27,9 @@ MACRO (PARSE_SUBDIRECTORIES_PATHS search_directory paths)
     SET  (${paths} ${directoryPaths})
 ENDMACRO ()
 
+PARSE_SUBDIRECTORIES_PATHS ("${ProjectFilesAndFolders}" ProjectPathsLists)
+PARSE_SUBDIRECTORIES_PATHS ("${TestFilesAndFolders}"    TestPathsLists)
+
 SET (PackageTargets "")
 FOREACH (PackageName IN LISTS PACKAGE_NAMES)
     FIND_PACKAGE (${PackageName} REQUIRED)
@@ -37,12 +40,13 @@ FIND_PACKAGE               (GTest REQUIRED)
 
 SOURCE_GROUP               (TREE                              ${ProjectIncludePath} PREFIX "" FILES ${ProjectFilesAndFolders})
 ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndFolders})
-TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
+TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath} ${ProjectPathsLists} ${TestPathsLists})
 TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
 TARGET_LINK_LIBRARIES      (${LibraryName}                    ${PackageTargets})
 
 SOURCE_GROUP               (TREE                              ${TestIncludePath} PREFIX "" FILES ${TestFilesAndFolders})
 ADD_EXECUTABLE             (${TestsName}                      ${TestFilesAndFolders})
-TARGET_INCLUDE_DIRECTORIES (${TestsName}   PRIVATE            ${TestIncludePath})
+TARGET_INCLUDE_DIRECTORIES (${TestsName}   PRIVATE            ${TestIncludePath} ${ProjectPathsLists} ${TestPathsLists})
 TARGET_LINK_LIBRARIES      (${TestsName}                      ${LibraryName} gtest::gtest ${PackageTargets})
 TARGET_COMPILE_FEATURES    (${TestsName}   PUBLIC cxx_std_17)
+

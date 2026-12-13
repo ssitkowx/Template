@@ -26,7 +26,7 @@ class Conan (ConanFile):
 
     def build (self):
         if self.settings.os == 'Linux' and self.settings.compiler == 'gcc':
-            cmake = CMake   (self)
+            cmake = CMake (self)
             package_names = [package.split('/', 1)[0] for package in self.packages]
             cmake.configure (variables = { 'PACKAGE_NAMES' : ';'.join (package_names) })
             cmake.build     ()
