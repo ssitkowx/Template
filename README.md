@@ -14,17 +14,23 @@ The code stored here is a generic code, which means:
 The solution project has been divided into three parts:
 - Project,
 - Project library,
-- Tests which uses the project, GTest and/or GMock libraries.
+- Tests which uses:
+    - project library,
+    - packages libraries dependencies,
+    - GTest and/or GMock librarie(s) for testing
 
 # IV. Configuration:
-- Python 2.11.6 with required packages,
-- Conan 2.2.2
-- Git 2.40.1
-- CMake 3.16.3
-- Visual Studio Code 1.88.0
+Contained in docker image:
+- Conan 2.34.0,
+- CMake 3.28.3,
+- Python 3.12.3,
+- Protoc 3.21.12,
+- Ubuntu 24.04.5 LTS,
+- ESP-IDF Branch_v6.1,
+- Visual Studio Code. Version: 1.148.0,
 - Conanfile.py should be updated according to the example below:
   - name        = "Template"                            -> Display
-  - Packages    = ["packageName/version", next package] -> ["Logger/1.0", "Utils/1.0"]
+  - packages    = ["packageName/version", next package] -> ["Logger/1.0", "Utils/1.0"]
   - description = "Template for projects and packages"  -> "General class for display"
 
 # V. Builidng:
@@ -34,7 +40,7 @@ The solution project has been divided into three parts:
 - Type 'conan build .'
 
 # VI. Tips:
-- When making new changes to the package, delete the copy of the local repository (../Repos/"PackageName") and replace it with a new one
-When using with VCode:
-- Complete all steps form point V,
-- Open VCode and when he ask select the conan-release configuration.
+- When making new changes to the package, delete the copy of the local repository (in .conan/download) and replace it with a new one
+- When using with VCode:
+  - Complete all steps form point V,
+  - Open VCode and when he ask select the conan-debug configuration.
