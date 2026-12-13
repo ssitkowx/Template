@@ -33,7 +33,6 @@ FOREACH (PackageName IN LISTS PACKAGE_NAMES)
     LIST (APPEND PackageTargets ${PackageName}::${PackageName})
 ENDFOREACH ()
 
-ENABLE_TESTING             ()
 FIND_PACKAGE               (GTest REQUIRED)
 
 SOURCE_GROUP               (TREE                              ${ProjectIncludePath} PREFIX "" FILES ${ProjectFilesAndFolders})

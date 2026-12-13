@@ -3,15 +3,12 @@ import logging
 from   conan.tools.scm import Git
 
 class ConanPackages:
-    def __init__ (self):
-        logging.basicConfig (level=logging.INFO)
-
     def __parse (self, package):
         package_component = (re.split('[/]', package))
         return { 'name' : package_component[0], 'version' : package_component[1] }
 
     def __create_folder_download (self, path : str):
-        logging.info ('createFolderDownload')
+        logging.info ('Create download folder')
         if not os.path.isdir (path):
             os.mkdir (path)
         os.chdir (path)
@@ -24,10 +21,11 @@ class ConanPackages:
         logging.info ('Clone repo')
 
         repoUrl = repo_url + '/' + name + '.git'
-        logging.info ('url', repoUrl)
+        logging.info (f'url: {repoUrl}')
 
+        os.chdir (repo_path)
         package_path = repo_path + '/' + name
-        logging.info (package_path)
+        logging.info (f'package_path: {package_path}')
         if not os.path.isdir (package_path):
             git = Git (self)
             git.clone    (url = repoUrl, target = name)
@@ -37,7 +35,8 @@ class ConanPackages:
         os.chdir (package_path)
 
     def install (self, download_path: str, repo_url: str, packages: list):
-        logging.info ('Install')
+        logging.basicConfig (level=logging.INFO)
+        logging.info        ('Install')
 
         ConanPackages.__create_folder_download (self, download_path)
         package_names = []
