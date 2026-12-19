@@ -1,12 +1,14 @@
 import os
+import re
 from   conan             import ConanFile
+from   conan.errors      import ConanException
 from   conan_packages    import ConanPackages
-from   conan.tools.files import copy
+from   conan.tools.files import copy, load, save
 from   conan.tools.cmake import CMake, cmake_layout
 
 class Conan (ConanFile):
     author          = 'ssitkowx'
-    name            = 'utils'
+    name            = 'tepmplate'
     version         = '1.6'
     license         = 'freeware'
     repo_url        = 'https://github.com/ssitkowx'
@@ -14,7 +16,7 @@ class Conan (ConanFile):
     settings        = 'os', 'compiler', 'build_type', 'arch'
     options         = { "shared": [True, False] }
     default_options = { "shared": False         }
-    generators      = 'CMakeDeps', 'CMakeToolchain'
+    generators      = 'CMakeDeps'
     exports         = 'conan_packages.py'
     packages        = []
     requires        = ['gtest/cci.20210126'] + packages
@@ -23,6 +25,16 @@ class Conan (ConanFile):
 
     def layout (self):
         cmake_layout (self)
+
+    def generate (self):
+        cmake_path = os.path.join (self.recipe_folder, 'CMakeLists.txt')
+        cmake_contents = load (self, cmake_path)
+        cmake_contents, replacements = re.subn (r'PROJECT\s*\(\s*[^)]*\s*\)',
+                                                f'PROJECT                ({self.name})',
+                                                cmake_contents, count = 1)
+        if replacements != 1:
+            raise ConanException ('Could not find PROJECT () command in CMakeLists.txt')
+        save (self, cmake_path, cmake_contents)
 
     def build (self):
         if self.settings.os == 'Linux' and self.settings.compiler == 'gcc':
